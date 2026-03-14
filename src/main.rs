@@ -1,5 +1,6 @@
 use bevy::prelude::*;
 use bevy::window::PrimaryWindow;
+use bevy::window::WindowMode;
 use rand::*;
 use delaunator::{Point, triangulate};
 
@@ -47,6 +48,7 @@ fn setup(
     let mut rng = rand::rng();
     let window = window.single().unwrap();
 
+
     let width = window.width() as i32;
     let height = window.height() as i32;
 
@@ -78,9 +80,10 @@ fn update(
     mut commands: Commands, 
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<ColorMaterial>>,
-    window: Query<&Window, With<PrimaryWindow>>,
+    mut window: Query<&mut Window, With<PrimaryWindow>>,
     mut points: Query<(&mut Transform, &Velocity)>,
-    mut lines: Query<Entity, With<Line>>
+    mut lines: Query<Entity, With<Line>>,
+    keyboard_input: Res<ButtonInput<KeyCode>>,
 ){
 
     for line in lines.iter_mut(){
@@ -88,7 +91,16 @@ fn update(
     }
 
 
-    let window = window.single().unwrap();
+    let mut window = window.single_mut().unwrap();
+
+    if keyboard_input.just_pressed(KeyCode::F11) {
+        if window.mode == WindowMode::Windowed{
+            window.mode = WindowMode::Fullscreen(MonitorSelection::Current, VideoModeSelection::Current);
+        }else{
+            window.mode = WindowMode::Windowed;
+        }
+        
+    }
 
     let width = window.width();
     let height = window.height();

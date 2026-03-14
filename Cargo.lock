@@ -2226,6 +2226,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "delauny-triangulator-wallpaper"
+version = "0.1.0"
+dependencies = [
+ "bevy",
+ "bevy_easings",
+ "delaunator",
+ "rand 0.10.0",
+]
+
+[[package]]
 name = "derive_more"
 version = "2.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3881,16 +3891,6 @@ dependencies = [
  "fdeflate",
  "flate2",
  "miniz_oxide",
-]
-
-[[package]]
-name = "point-thing"
-version = "0.1.0"
-dependencies = [
- "bevy",
- "bevy_easings",
- "delaunator",
- "rand 0.10.0",
 ]
 
 [[package]]
